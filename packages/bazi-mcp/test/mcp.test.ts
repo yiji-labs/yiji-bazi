@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createBaziMcpServer } from "../src/server.js";
 
-describe("@yiji/bazi-mcp protocol integration", () => {
+describe("yiji-bazi-mcp protocol integration", () => {
   it("lists all 7 tools, 1 prompt, and 5 locale glossary resources via InMemoryTransport", async () => {
     const server = createBaziMcpServer();
     const client = new Client({ name: "yiji-test-client", version: "0.1.0" });

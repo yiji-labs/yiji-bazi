@@ -5,13 +5,13 @@ import { createBaziMcpServer } from "./server.js";
 
 const args = process.argv.slice(2);
 if (args.includes("--version") || args.includes("-V")) {
-  process.stdout.write(`@yiji/bazi-mcp ${getEngineVersion()}\n`);
+  process.stdout.write(`yiji-bazi-mcp ${getEngineVersion()}\n`);
   process.exit(0);
 }
 if (args.includes("--help") || args.includes("-h")) {
   process.stdout.write(
     [
-      `@yiji/bazi-mcp ${getEngineVersion()} — Deterministic BaZi & Ganzhi MCP Server (Rust/WASM)`,
+      `yiji-bazi-mcp ${getEngineVersion()} — Deterministic BaZi & Ganzhi MCP Server (Rust/WASM)`,
       "",
       "Runs an MCP stdio server for Claude Desktop, Cursor, Windsurf, and compatible AI hosts.",
       "",

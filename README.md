@@ -16,7 +16,7 @@ Built and extracted from **[Yiji Journal](https://yijijournal.com/?utm_source=gi
 
 LLMs hallucinate Sexagenary pillars, solar-term transitions, and historical Daylight Saving Time constantly. Most existing open-source calculators are JavaScript/Python wrappers that either hardcode China's `120°E` meridian, double-subtract DST during 1986–1991 China summer time, or emit false-positive Three-Harmony triples when branches repeat.
 
-`yiji-bazi` solves the calculation layer once in pure Rust — and ships the exact same verified kernel to **Rust (`crates.io`)**, **Node.js/TypeScript via WebAssembly**, **native CLI**, and **MCP (`npx -y @yiji/bazi-mcp`)**.
+`yiji-bazi` solves the calculation layer once in pure Rust — and ships the exact same verified kernel to **Rust (`crates.io`)**, **Node.js/TypeScript via WebAssembly**, **native CLI**, and **MCP (`npx -y yiji-bazi-mcp`)**.
 
 ### Engineering Guarantees
 
@@ -39,7 +39,7 @@ Add to your MCP client configuration (`claude_desktop_config.json`, `.cursor/mcp
   "mcpServers": {
     "yiji-bazi": {
       "command": "npx",
-      "args": ["-y", "@yiji/bazi-mcp"]
+      "args": ["-y", "yiji-bazi-mcp"]
     }
   }
 }
@@ -66,7 +66,7 @@ Add to your MCP client configuration (`claude_desktop_config.json`, `.cursor/mcp
 ## Quick Start: TypeScript / JavaScript SDK (WASM)
 
 ```ts
-import { calculateBaziChart, searchGanzhiDates } from "@yiji/bazi-mcp";
+import { calculateBaziChart, searchGanzhiDates } from "yiji-bazi-mcp";
 
 const chart = calculateBaziChart({
   birth: {
@@ -141,7 +141,7 @@ crates/
   yiji-bazi-core/    Pure Rust deterministic calculation kernel + `yiji-bazi` CLI
   yiji-bazi-wasm/    Thin wasm-bindgen bridge compiling yiji-bazi-core to WebAssembly
 packages/
-  bazi-mcp/          @yiji/bazi-mcp — TypeScript SDK, 5-locale public glossary & MCP stdio server
+  bazi-mcp/          yiji-bazi-mcp — TypeScript SDK, 5-locale public glossary & MCP stdio server
 ```
 
 ```bash

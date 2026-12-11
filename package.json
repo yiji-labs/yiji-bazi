@@ -4,10 +4,10 @@
   "description": "Deterministic BaZi (Four Pillars) & Chinese Sexagenary Calendar engine in Rust, WebAssembly, and MCP Server by Yiji Journal.",
   "scripts": {
     "build:wasm": "cargo build --release --target wasm32-unknown-unknown -p yiji-bazi-wasm && wasm-bindgen --target nodejs --out-dir packages/bazi-mcp/wasm target/wasm32-unknown-unknown/release/yiji_bazi_wasm.wasm && node -e \"const fs=require('node:fs'); const p='packages/bazi-mcp/wasm/package.json'; const pkg=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{}; pkg.type='commonjs'; fs.writeFileSync(p, JSON.stringify(pkg,null,2)+'\\n');\"",
-    "build:mcp": "pnpm --filter @yiji/bazi-mcp build",
+    "build:mcp": "pnpm --filter yiji-bazi-mcp build",
     "build": "pnpm run build:wasm && pnpm run build:mcp",
     "test:rust": "cargo test --workspace",
-    "test:mcp": "pnpm --filter @yiji/bazi-mcp test",
+    "test:mcp": "pnpm --filter yiji-bazi-mcp test",
     "test": "pnpm run test:rust && pnpm run test:mcp",
     "check": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && pnpm run build && pnpm run test"
   },

@@ -1,4 +1,4 @@
-# `@yiji/bazi-mcp`
+# `yiji-bazi-mcp`
 
 **Deterministic BaZi (Four Pillars) & Chinese Sexagenary Calendar SDK + MCP Server powered by Rust/WebAssembly.**
 
@@ -15,7 +15,7 @@ Extracted from **[Yiji Journal](https://yijijournal.com/?utm_source=npm&utm_medi
   "mcpServers": {
     "yiji-bazi": {
       "command": "npx",
-      "args": ["-y", "@yiji/bazi-mcp"]
+      "args": ["-y", "yiji-bazi-mcp"]
     }
   }
 }
@@ -43,7 +43,7 @@ import {
   resolveTrueSolarTime,
   calculateDayFlyingStars,
   searchGanzhiDates,
-} from "@yiji/bazi-mcp";
+} from "yiji-bazi-mcp";
 
 const chart = calculateBaziChart({
   birth: {

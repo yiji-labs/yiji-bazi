@@ -16,7 +16,7 @@
 
 直接让大模型手算干支四柱、节气交节和夏令时几乎必然出错；而市面上不少开源排盘脚本要么写死东经 `120°`、要么在 1986–1991 中国夏令时里重复扣减一小时、要么遇到重复地支时误报假三合局。
 
-`yiji-bazi` 把**天文历法与结构计算层**彻底沉淀为一个零系统时钟、可穷举验证的 Rust 内核，并编译为 WebAssembly 封装进 `@yiji/bazi-mcp`，让 Rust 开发者、Node/前端开发者和 Claude / Cursor / Antigravity 用户共用同一份精确计算底座。
+`yiji-bazi` 把**天文历法与结构计算层**彻底沉淀为一个零系统时钟、可穷举验证的 Rust 内核，并编译为 WebAssembly 封装进 `yiji-bazi-mcp`，让 Rust 开发者、Node/前端开发者和 Claude / Cursor / Antigravity 用户共用同一份精确计算底座。
 
 ### 核心能力与工程保障
 
@@ -30,14 +30,14 @@
 
 ## 一行接入 MCP Server（Claude Desktop / Cursor / Antigravity）
 
-无需本地安装 Rust。`@yiji/bazi-mcp` 内嵌预编译 WebAssembly 内核，跨 macOS / Linux / Windows 秒级启动：
+无需本地安装 Rust。`yiji-bazi-mcp` 内嵌预编译 WebAssembly 内核，跨 macOS / Linux / Windows 秒级启动：
 
 ```json
 {
   "mcpServers": {
     "yiji-bazi": {
       "command": "npx",
-      "args": ["-y", "@yiji/bazi-mcp"]
+      "args": ["-y", "yiji-bazi-mcp"]
     }
   }
 }
@@ -78,7 +78,7 @@ cargo run -p yiji-bazi-core -- reverse \
 ```
 
 ```ts
-import { calculateBaziChart, resolveTrueSolarTime } from "@yiji/bazi-mcp";
+import { calculateBaziChart, resolveTrueSolarTime } from "yiji-bazi-mcp";
 
 const chart = calculateBaziChart({
   birth: {

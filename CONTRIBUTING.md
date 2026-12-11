@@ -20,7 +20,7 @@ This runs:
 1. `cargo fmt --all -- --check`
 2. `cargo clippy --workspace --all-targets -- -D warnings`
 3. Release WebAssembly build (`yiji-bazi-wasm` → `packages/bazi-mcp/wasm`)
-4. TypeScript build (`@yiji/bazi-mcp`)
+4. TypeScript build (`yiji-bazi-mcp`)
 5. Full Rust unit & integration test suite (including the exhaustive $12^4$ triple check and 14 global True Solar Time vectors)
 6. Full TypeScript WASM & MCP stdio protocol integration tests
 

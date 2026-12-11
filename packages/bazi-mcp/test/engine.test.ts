@@ -14,7 +14,7 @@ import {
   SUPPORTED_LOCALES,
 } from "../src/index.js";
 
-describe("@yiji/bazi-mcp WASM engine", () => {
+describe("yiji-bazi-mcp WASM engine", () => {
   it("reports workspace semver version", () => {
     expect(getEngineVersion()).toMatch(/^\d+\.\d+\.\d+/);
   });
