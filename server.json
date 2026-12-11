@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yiji-labs/yiji-bazi",
   "title": "Yiji BaZi & Ganzhi Calendar",
-  "description": "Deterministic Chinese Sexagenary (Ganzhi) calendar & BaZi (Four Pillars) engine in Rust/WASM — global True Solar Time v2, luck cycles, relation graphs, symbolic stars, flying stars, and reverse Ganzhi date search.",
+  "description": "Deterministic Rust/WASM BaZi & Chinese Ganzhi calendar engine with global True Solar Time v2.",
   "version": "0.1.1",
   "websiteUrl": "https://yijijournal.com",
   "repository": {
