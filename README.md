@@ -1,6 +1,7 @@
 # Yiji BaZi (`yiji-bazi`)
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![crates.io](https://img.shields.io/crates/v/yiji-bazi-core.svg)](https://crates.io/crates/yiji-bazi-core)
 [![npm](https://img.shields.io/npm/v/yiji-bazi-mcp.svg)](https://www.npmjs.com/package/yiji-bazi-mcp)
 [![Rust](https://img.shields.io/badge/rust-1.87%2B-orange.svg)](crates/yiji-bazi-core)
 [![MCP Server](https://img.shields.io/badge/MCP-7%20tools%20%7C%20WASM-1d3c8c.svg)](packages/bazi-mcp)
