@@ -1,8 +1,10 @@
 # Yiji BaZi (`yiji-bazi`)
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-[![Rust](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](crates/yiji-bazi-core)
+[![npm](https://img.shields.io/npm/v/yiji-bazi-mcp.svg)](https://www.npmjs.com/package/yiji-bazi-mcp)
+[![Rust](https://img.shields.io/badge/rust-1.87%2B-orange.svg)](crates/yiji-bazi-core)
 [![MCP Server](https://img.shields.io/badge/MCP-7%20tools%20%7C%20WASM-1d3c8c.svg)](packages/bazi-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/yiji-labs/yiji-bazi/badges/score.svg)](https://glama.ai/mcp/servers/yiji-labs/yiji-bazi)
 
 **Deterministic Chinese Sexagenary (Ganzhi) Calendar & BaZi (Four Pillars) Engine — in Rust, WebAssembly, CLI, and MCP Server.**
 
@@ -60,6 +62,15 @@ Add to your MCP client configuration (`claude_desktop_config.json`, `.cursor/mcp
 | Resource | `yiji://glossary/{locale}` | Curated public terminology table for `zh-Hans`, `zh-Hant`, `en`, `ja`, `ko` |
 
 > **Clean outbound links**: Tool results include optional canonical reference URLs to Yiji's free 60-pillar encyclopedia (`/jiazi/{slug}`) and daily almanac (`/day/{date}`). Prefer strictly offline output with zero URLs? Set `YIJI_DISABLE_LINKS=1`.
+
+### Inspect & Try Online on Glama
+
+You can inspect `yiji-bazi` on the **[Glama MCP Server Directory](https://glama.ai/mcp/servers/yiji-labs/yiji-bazi)** before installing:
+
+- Browse all 7 tools, input schemas, and quality score
+- Test the server directly in your browser with [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![yiji-bazi MCP server](https://glama.ai/mcp/servers/yiji-labs/yiji-bazi/badge.svg)](https://glama.ai/mcp/servers/yiji-labs/yiji-bazi)
 
 ---
 
