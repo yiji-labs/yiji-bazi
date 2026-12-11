@@ -18,8 +18,14 @@
   "files": [
     "dist",
     "wasm",
-    "README.md"
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "keywords": [
     "bazi",
     "ganzhi",
@@ -40,7 +46,7 @@
     "directory": "packages/bazi-mcp"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/glossary-data.json','dist/glossary-data.json'); fs.chmodSync('dist/cli.js', 0o755);\"",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/glossary-data.json','dist/glossary-data.json'); fs.copyFileSync('../../LICENSE-MIT','LICENSE-MIT'); fs.copyFileSync('../../LICENSE-APACHE','LICENSE-APACHE'); fs.chmodSync('dist/cli.js', 0o755);\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
