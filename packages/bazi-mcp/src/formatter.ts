@@ -137,14 +137,46 @@ export function formatBaziChartResult(report: BaziChartReport, locale: Supported
     return `- **${colNames[ns.position] ?? ns.position}** (${formatPillar(ns.pillar, locale)}): ${stage} | ${stars}`;
   });
 
-  const relLines = report.relationGraph.edges.slice(0, 20).map((e) => {
+  const presentColumns = report.columns.filter((c) => c.pillar !== null);
+  const NATAL_KINDS = new Set(["year", "month", "day", "hour"]);
+  const formatEdgeLine = (e: BaziChartReport["relationGraph"]["edges"][number]) => {
     const kindLabel = localizeRelationKind(e.kind, locale);
+    const posLabels = e.participants
+      .map((idx) => {
+        const col = presentColumns[idx];
+        return col ? (colNames[col.kind] ?? col.kind) : `#${idx}`;
+      })
+      .join(" × ");
     const involved =
       e.branches.length > 0
         ? e.branches.map((b) => localizeTerm(`earthly_branch.${b.toLowerCase()}`, locale)).join("-")
         : e.stems.map((s) => localizeTerm(`heavenly_stem.${s.toLowerCase()}`, locale)).join("-");
-    return `- ${kindLabel}: ${involved} (\`${e.ruleId}\`)`;
-  });
+    const extra: string[] = [];
+    if (e.element) {
+      extra.push(localizeTerm(`five_element.${e.element}`, locale));
+    }
+    if (e.missing) {
+      extra.push(`missing ${localizeTerm(`earthly_branch.${e.missing.toLowerCase()}`, locale)}`);
+    }
+    const suffix = extra.length > 0 ? ` [${extra.join(", ")}]` : "";
+    return `- [${posLabels}] ${kindLabel}: ${involved}${suffix} (\`${e.ruleId}\`)`;
+  };
+
+  const natalEdges = report.relationGraph.edges.filter((e) =>
+    e.participants.every((idx) => {
+      const col = presentColumns[idx];
+      return col !== undefined && NATAL_KINDS.has(col.kind);
+    }),
+  );
+  const transitEdges = report.relationGraph.edges.filter(
+    (e) =>
+      !e.participants.every((idx) => {
+        const col = presentColumns[idx];
+        return col !== undefined && NATAL_KINDS.has(col.kind);
+      }),
+  );
+  const natalRelLines = natalEdges.map(formatEdgeLine);
+  const transitRelLines = transitEdges.slice(0, 20).map(formatEdgeLine);
 
   const luckLines = report.luckCycles.slice(0, 8).map((c) => {
     const marker = report.activeLuckCycle?.sequence === c.sequence ? " ← active" : "";
@@ -188,7 +220,12 @@ export function formatBaziChartResult(report: BaziChartReport, locale: Supported
     "",
     `### Major Luck Timeline (${report.luckStart.direction}, starts at ${report.luckStart.age.years}y ${report.luckStart.age.months}m ${report.luckStart.age.days}d / ${report.luckStart.startsAt.slice(0, 10)})`,
     ...luckLines,
-    ...(relLines.length > 0 ? ["", "### Stem & Branch Relation Graph", ...relLines] : []),
+    ...(natalRelLines.length > 0
+      ? ["", "### Natal Four-Pillar Relations", ...natalRelLines]
+      : []),
+    ...(transitRelLines.length > 0
+      ? ["", "### Major Luck & Transit Interactions", ...transitRelLines]
+      : []),
     ...(warningsLines.length > 0 ? ["", "### Boundary Warnings", ...warningsLines] : []),
     renderReferencesFooter(refs, locale),
   ].join("\n");

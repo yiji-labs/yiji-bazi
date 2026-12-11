@@ -38,6 +38,52 @@ const HourPrecisionSchema = z
   .default("minute")
   .describe("'minute' for exact clock readings, 'branch' for traditional 2-hour branch slots");
 
+function pad2(v: string): string {
+  return v.padStart(2, "0");
+}
+
+/**
+ * Normalizes lenient LLM date/time inputs such as "1995-08-15 7:30", "1995/8/15T07:30",
+ * or date-only "1995-08-15" into canonical "YYYY-MM-DDTHH:MM:SS". Invalid shapes pass
+ * through untouched so the Rust kernel emits a deterministic INVALID_DATE_TIME error.
+ */
+export function normalizeLocalDatetime(raw: string): string {
+  const trimmed = raw.trim();
+  const full = trimmed.match(
+    /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[T\s](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/,
+  );
+  if (full) {
+    const [, y, m, d, hh, mm, ss = "00"] = full;
+    return `${y}-${pad2(m)}-${pad2(d)}T${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
+  }
+  const dateOnly = trimmed.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+  if (dateOnly) {
+    const [, y, m, d] = dateOnly;
+    return `${y}-${pad2(m)}-${pad2(d)}T12:00:00`;
+  }
+  return trimmed;
+}
+
+export function normalizeLocalDate(raw: string): string {
+  const trimmed = raw.trim();
+  const match = trimmed.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+  if (match) {
+    const [, y, m, d] = match;
+    return `${y}-${pad2(m)}-${pad2(d)}`;
+  }
+  return trimmed;
+}
+
+export function normalizeLocalTime(raw: string): string {
+  const trimmed = raw.trim();
+  const match = trimmed.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+  if (match) {
+    const [, hh, mm, ss = "00"] = match;
+    return `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
+  }
+  return trimmed;
+}
+
 export function createBaziMcpServer(): McpServer {
   const server = new McpServer(
     {
@@ -95,7 +141,7 @@ export function createBaziMcpServer(): McpServer {
       const locale = normalizeLocale(args.locale);
       const report = calculateBaziChart({
         birth: {
-          localDatetime: args.localDatetime,
+          localDatetime: normalizeLocalDatetime(args.localDatetime),
           ianaTimezone: args.ianaTimezone,
           hourKnown: args.hourKnown,
           dayBoundary: args.dayBoundary,
@@ -107,7 +153,7 @@ export function createBaziMcpServer(): McpServer {
         ...(args.atLocalDatetime
           ? {
               at: {
-                localDatetime: args.atLocalDatetime,
+                localDatetime: normalizeLocalDatetime(args.atLocalDatetime),
                 ianaTimezone: args.ianaTimezone,
                 hourKnown: true,
                 dayBoundary: args.dayBoundary,
@@ -146,7 +192,7 @@ export function createBaziMcpServer(): McpServer {
       const locale = normalizeLocale(args.locale);
       const resolution = resolveTrueSolarTime(
         {
-          localDatetime: args.localDatetime,
+          localDatetime: normalizeLocalDatetime(args.localDatetime),
           ianaTimezone: args.ianaTimezone,
           hourKnown: true,
           dayBoundary: args.dayBoundary,
@@ -186,14 +232,16 @@ export function createBaziMcpServer(): McpServer {
     },
     async (args) => {
       const locale = normalizeLocale(args.locale);
+      const localDate = normalizeLocalDate(args.localDate);
+      const localTime = normalizeLocalTime(args.localTime);
       const dayContext = calculateDayContext({
-        localDatetime: `${args.localDate}T${args.localTime}`,
+        localDatetime: `${localDate}T${localTime}`,
         ianaTimezone: args.ianaTimezone,
         hourKnown: true,
         dayBoundary: args.dayBoundary,
         hourPrecision: "minute",
       });
-      const flyingStars = calculateDayFlyingStars(args.localDate);
+      const flyingStars = calculateDayFlyingStars(localDate);
       const formatted = formatDailyGanzhiResult(dayContext, flyingStars, locale);
       return {
         content: [
@@ -223,14 +271,14 @@ export function createBaziMcpServer(): McpServer {
       const locale = normalizeLocale(args.locale);
       const stars = calculateDayStars(
         {
-          localDatetime: args.birthLocalDatetime,
+          localDatetime: normalizeLocalDatetime(args.birthLocalDatetime),
           ianaTimezone: args.ianaTimezone,
           hourKnown: true,
           dayBoundary: args.dayBoundary,
           hourPrecision: "minute",
         },
         {
-          localDatetime: `${args.targetLocalDate}T12:00:00`,
+          localDatetime: `${normalizeLocalDate(args.targetLocalDate)}T12:00:00`,
           ianaTimezone: args.ianaTimezone,
           hourKnown: true,
           dayBoundary: args.dayBoundary,

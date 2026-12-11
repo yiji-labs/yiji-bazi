@@ -36,19 +36,39 @@ describe("@yiji/bazi-mcp protocol integration", () => {
       const chartRes = await client.callTool({
         name: "bazi_chart",
         arguments: {
-          localDatetime: "1995-08-15T07:30:00",
+          localDatetime: "1995-08-15 7:30",
           sex: "female",
           ianaTimezone: "Asia/Shanghai",
           longitude: 104.0668,
+          atLocalDatetime: "2026/12/11 12:00",
           locale: "zh-Hans",
         },
       });
       const texts = (chartRes.content as Array<{ type: string; text: string }>).map((c) => c.text);
       expect(texts[0]).toContain("www.jiazidiary.com");
       expect(texts[0]).toContain("utm_source=mcp");
+      expect(texts[0]).toContain("### Natal Four-Pillar Relations");
+      expect(texts[0]).toContain("### Major Luck & Transit Interactions");
+      expect(texts[0]).toContain("[年柱 × 当前大运] 地支自刑: 亥-亥");
       const jsonPayload = JSON.parse(texts[1]);
       expect(jsonPayload.report.timeBasisUsed).toBe("trueSolar");
       expect(jsonPayload.references.personalBlueprint).toContain("www.jiazidiary.com/blueprint");
+
+      // Verify relation column labels stay aligned when birth hour is unknown (presentColumns filtering)
+      const noHourRes = await client.callTool({
+        name: "bazi_chart",
+        arguments: {
+          localDatetime: "1995-08-15",
+          sex: "female",
+          ianaTimezone: "Asia/Shanghai",
+          hourKnown: false,
+          atLocalDatetime: "2026-12-11T12:00:00",
+          locale: "zh-Hans",
+        },
+      });
+      const noHourText = (noHourRes.content as Array<{ type: string; text: string }>)[0].text;
+      expect(noHourText).toContain("[年柱 × 当前大运] 地支自刑: 亥-亥");
+      expect(noHourText).not.toContain("[年柱 × 时柱] 地支自刑");
 
       const enChartRes = await client.callTool({
         name: "bazi_chart",
