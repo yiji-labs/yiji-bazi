@@ -13,7 +13,7 @@
     }
   },
   "bin": {
-    "yiji-bazi-mcp": "./dist/cli.js"
+    "yiji-bazi-mcp": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -42,7 +42,7 @@
   "homepage": "https://yijijournal.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yiji-labs/yiji-bazi.git",
+    "url": "git+https://github.com/yiji-labs/yiji-bazi.git",
     "directory": "packages/bazi-mcp"
   },
   "scripts": {
