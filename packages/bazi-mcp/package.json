@@ -1,0 +1,59 @@
+{
+  "name": "@yiji/bazi-mcp",
+  "version": "0.1.0",
+  "description": "Deterministic BaZi (Four Pillars) & Chinese Sexagenary Calendar SDK + MCP Server powered by Rust/WebAssembly — global True Solar Time, luck cycles, relation graphs, symbolic stars, and reverse Ganzhi search.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "yiji-bazi-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "wasm",
+    "README.md"
+  ],
+  "keywords": [
+    "bazi",
+    "ganzhi",
+    "four-pillars",
+    "chinese-calendar",
+    "true-solar-time",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "wasm",
+    "rust",
+    "yiji"
+  ],
+  "homepage": "https://yijijournal.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yiji-journal/yiji-bazi.git",
+    "directory": "packages/bazi-mcp"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.copyFileSync('src/glossary-data.json','dist/glossary-data.json'); fs.chmodSync('dist/cli.js', 0o755);\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

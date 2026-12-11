@@ -1,0 +1,29 @@
+[package]
+name = "yiji-bazi-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+description = "Deterministic Chinese Sexagenary (Ganzhi) calendar and BaZi (Four Pillars) calculation engine with global True Solar Time, luck cycles, relation graphs, symbolic stars, and reverse Ganzhi date search."
+keywords = ["bazi", "ganzhi", "chinese-calendar", "lunar", "astronomy"]
+categories = ["date-and-time", "science", "internationalization"]
+readme = "README.md"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["alloc", "std", "serde"] }
+chrono-tz = "0.10"
+chinese-lunisolar-calendar = "0.2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1"
+
+[[bin]]
+name = "yiji-bazi"
+path = "src/bin/yiji-bazi.rs"

@@ -1,0 +1,17 @@
+[workspace]
+members = ["crates/yiji-bazi-core", "crates/yiji-bazi-wasm"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = ["Yiji Journal Contributors <support@yijijournal.com>"]
+repository = "https://github.com/yiji-journal/yiji-bazi"
+homepage = "https://yijijournal.com"
+rust-version = "1.87"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

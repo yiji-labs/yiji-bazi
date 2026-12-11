@@ -1,0 +1,142 @@
+{
+  "$comment": "Independent True Solar Time v2 reference vectors computed via Python zoneinfo/tzdata. Formula: true_solar_standard = standard_local + 4*(longitude - zone_meridian) + EoT(day_of_year), projected back onto the zone's wall clock via UTC so downstream DST removal runs exactly once.",
+  "vectors": [
+    {
+      "id": "beijing",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "Asia/Shanghai",
+      "longitude": 116.4074,
+      "offsetMinutes": -14.611,
+      "effectiveLocalDatetime": "1990-06-15T11:45:23",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T10:45:23"
+    },
+    {
+      "id": "urumqi",
+      "localDatetime": "2000-06-15T12:00:00",
+      "timeZone": "Asia/Shanghai",
+      "longitude": 87.6168,
+      "offsetMinutes": -129.981,
+      "effectiveLocalDatetime": "2000-06-15T09:50:01",
+      "effectiveLocalDate": "2000-06-15",
+      "standardLocalDatetime": "2000-06-15T09:50:01"
+    },
+    {
+      "id": "tokyo",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "Asia/Tokyo",
+      "longitude": 139.6917,
+      "offsetMinutes": 18.526,
+      "effectiveLocalDatetime": "1990-06-15T12:18:31",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T12:18:31"
+    },
+    {
+      "id": "seoul",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "Asia/Seoul",
+      "longitude": 126.978,
+      "offsetMinutes": -32.329,
+      "effectiveLocalDatetime": "1990-06-15T11:27:40",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T11:27:40"
+    },
+    {
+      "id": "hanoi",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "Asia/Ho_Chi_Minh",
+      "longitude": 105.8342,
+      "offsetMinutes": 3.096,
+      "effectiveLocalDatetime": "1990-06-15T12:03:05",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T12:03:05"
+    },
+    {
+      "id": "singapore",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "Asia/Singapore",
+      "longitude": 103.8198,
+      "offsetMinutes": -64.961,
+      "effectiveLocalDatetime": "1990-06-15T10:55:02",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T10:55:02"
+    },
+    {
+      "id": "berlin_before_dst",
+      "localDatetime": "1990-03-24T12:00:00",
+      "timeZone": "Europe/Berlin",
+      "longitude": 13.405,
+      "offsetMinutes": -13.276,
+      "effectiveLocalDatetime": "1990-03-24T11:46:43",
+      "effectiveLocalDate": "1990-03-24",
+      "standardLocalDatetime": "1990-03-24T11:46:43"
+    },
+    {
+      "id": "berlin_after_dst",
+      "localDatetime": "1990-03-26T12:00:00",
+      "timeZone": "Europe/Berlin",
+      "longitude": 13.405,
+      "offsetMinutes": -12.637,
+      "effectiveLocalDatetime": "1990-03-26T11:47:21",
+      "effectiveLocalDate": "1990-03-26",
+      "standardLocalDatetime": "1990-03-26T10:47:21"
+    },
+    {
+      "id": "berlin_nonexistent",
+      "localDatetime": "1990-03-25T02:30:00",
+      "timeZone": "Europe/Berlin",
+      "longitude": 13.405,
+      "nonexistent": true
+    },
+    {
+      "id": "new_york",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "America/New_York",
+      "longitude": -74.006,
+      "offsetMinutes": 3.735,
+      "effectiveLocalDatetime": "1990-06-15T12:03:44",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T11:03:44"
+    },
+    {
+      "id": "los_angeles",
+      "localDatetime": "1990-06-15T12:00:00",
+      "timeZone": "America/Los_Angeles",
+      "longitude": -118.2437,
+      "offsetMinutes": 6.785,
+      "effectiveLocalDatetime": "1990-06-15T12:06:47",
+      "effectiveLocalDate": "1990-06-15",
+      "standardLocalDatetime": "1990-06-15T11:06:47"
+    },
+    {
+      "id": "sydney",
+      "localDatetime": "1990-01-15T12:00:00",
+      "timeZone": "Australia/Sydney",
+      "longitude": 151.2093,
+      "offsetMinutes": -4.45,
+      "effectiveLocalDatetime": "1990-01-15T11:55:33",
+      "effectiveLocalDate": "1990-01-15",
+      "standardLocalDatetime": "1990-01-15T10:55:33"
+    },
+    {
+      "id": "auckland",
+      "localDatetime": "1990-01-15T12:00:00",
+      "timeZone": "Pacific/Auckland",
+      "longitude": 174.7633,
+      "offsetMinutes": -30.234,
+      "effectiveLocalDatetime": "1990-01-15T11:29:45",
+      "effectiveLocalDate": "1990-01-15",
+      "standardLocalDatetime": "1990-01-15T10:29:45"
+    },
+    {
+      "id": "shanghai_1900_lmt",
+      "localDatetime": "1900-06-15T12:00:00",
+      "timeZone": "Asia/Shanghai",
+      "longitude": 121.4737,
+      "offsetMinutes": -0.062,
+      "effectiveLocalDatetime": "1900-06-15T11:59:56",
+      "effectiveLocalDate": "1900-06-15",
+      "standardLocalDatetime": "1900-06-15T11:59:56"
+    }
+  ]
+}
