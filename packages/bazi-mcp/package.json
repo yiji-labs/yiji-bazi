@@ -1,6 +1,7 @@
 {
   "name": "yiji-bazi-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.yiji-labs/yiji-bazi",
   "description": "Deterministic BaZi (Four Pillars) & Chinese Sexagenary Calendar SDK + MCP Server powered by Rust/WebAssembly — global True Solar Time, luck cycles, relation graphs, symbolic stars, and reverse Ganzhi search.",
   "license": "MIT OR Apache-2.0",
   "type": "module",
