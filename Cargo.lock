@@ -102,24 +102,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chinese-lunisolar-calendar"
-version = "0.2.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5890b176f92666a6c4737a7f116ae999b93f4a179dfdc741f9b93cdeb5f6491a"
-dependencies = [
- "chinese-variant",
- "chrono",
- "enum-ordinalize",
- "year-helper",
-]
-
-[[package]]
-name = "chinese-variant"
-version = "1.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d1275808335c5583ea45a4141d631dafcb36b79fa8a5e10b00e356b6af3e08a"
-
-[[package]]
 name = "chrono"
 version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -181,26 +163,6 @@ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
  "block-buffer",
  "crypto-common",
-]
-
-[[package]]
-name = "enum-ordinalize"
-version = "4.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677"
-dependencies = [
- "enum-ordinalize-derive",
-]
-
-[[package]]
-name = "enum-ordinalize-derive"
-version = "4.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn",
 ]
 
 [[package]]
@@ -286,6 +248,15 @@ name = "linux-raw-sys"
 version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+
+[[package]]
+name = "lunar-lite"
+version = "2.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69c7f944eff37be07dc4a3c4ef34ca4567ebf719063f3247721266bcd895f53a"
+dependencies = [
+ "thiserror",
+]
 
 [[package]]
 name = "memchr"
@@ -683,18 +654,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "year-helper"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93c3051357d53001882926d530211c04839443b467107f0e4c19c3500ff374de"
-
-[[package]]
 name = "yiji-bazi-core"
 version = "0.1.0"
 dependencies = [
- "chinese-lunisolar-calendar",
  "chrono",
  "chrono-tz",
+ "lunar-lite",
  "proptest",
  "serde",
  "serde_json",

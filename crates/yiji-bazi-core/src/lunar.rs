@@ -4,8 +4,52 @@
 //! `lunar_display` conversion so forward and reverse conversions remain mutually consistent,
 //! including leap-month validation.
 
-use chinese_lunisolar_calendar::LunisolarDate;
+use lunar_lite::{LunarDate, SolarDate};
 use serde::{Deserialize, Serialize};
+
+/// First lunar year covered by the conversions.
+const MIN_LUNAR_YEAR: u16 = 1901;
+/// Last lunar year covered by the conversions.
+const MAX_LUNAR_YEAR: u16 = 2100;
+
+const NUMERALS: [char; 10] = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+const MONTH_NAMES: [&str; 12] = [
+    "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "腊月",
+];
+
+fn in_range(year: i32) -> bool {
+    (i32::from(MIN_LUNAR_YEAR)..=i32::from(MAX_LUNAR_YEAR)).contains(&year)
+}
+
+/// Canonical display string, such as `二〇二四　甲辰、龙年　正月　初一`.
+fn format_lunar(lunar: &LunarDate) -> String {
+    let year: String = lunar
+        .year
+        .to_string()
+        .chars()
+        .map(|digit| NUMERALS[digit.to_digit(10).unwrap_or(0) as usize])
+        .collect();
+    let stem_branch = lunar_lite::lunar_year_stem_branch(lunar.year);
+    let leap = if lunar.is_leap_month { "闰" } else { "" };
+    format!(
+        "{year}　{stem_branch}、{}年　{leap}{}　{}",
+        stem_branch.branch().chinese_zodiac(),
+        MONTH_NAMES[usize::from(lunar.month - 1)],
+        lunar.chinese_day_name(),
+    )
+}
+
+/// Converts a Gregorian date into its canonical lunar display string, or `None` when the
+/// date falls outside lunar years `MIN_LUNAR_YEAR..=MAX_LUNAR_YEAR`.
+pub fn solar_to_lunar_display(year: i32, month: u32, day: u32) -> Option<String> {
+    let solar = SolarDate {
+        year,
+        month: u8::try_from(month).ok()?,
+        day: u8::try_from(day).ok()?,
+    };
+    let lunar = lunar_lite::solar_to_lunar(solar).ok()?;
+    in_range(lunar.year).then(|| format_lunar(&lunar))
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -54,23 +98,43 @@ impl LunarConversionError {
 
 /// Converts a Chinese lunar date (with optional leap-month flag) into a Gregorian date.
 pub fn lunar_to_solar(input: &LunarDateInput) -> Result<SolarDateOutput, LunarConversionError> {
-    use chinese_lunisolar_calendar::LunisolarDateError;
-
-    let lunisolar =
-        LunisolarDate::from_ymd(input.year, input.month, input.is_leap_month, input.day).map_err(
-            |error| match error {
-                LunisolarDateError::MonthIncorrect => LunarConversionError::MonthIncorrect,
-                LunisolarDateError::DayIncorrect => LunarConversionError::DayIncorrect,
-                _ => LunarConversionError::OutOfRange,
-            },
-        )?;
-    let solar = lunisolar.to_solar_date().to_naive_date();
+    if !(MIN_LUNAR_YEAR..=MAX_LUNAR_YEAR).contains(&input.year) {
+        return Err(LunarConversionError::OutOfRange);
+    }
+    let year = i32::from(input.year);
+    if !(1..=12).contains(&input.month) {
+        return Err(LunarConversionError::MonthIncorrect);
+    }
+    if !(1..=30).contains(&input.day) {
+        return Err(LunarConversionError::DayIncorrect);
+    }
+    // `lunar_lite::lunar_to_solar` would drop a leap flag on a month that has no leap
+    // instance, so check it here to keep refusing absent leap months.
+    let leap_month = lunar_lite::leap_month(year).map_err(|_| LunarConversionError::OutOfRange)?;
+    if input.is_leap_month && leap_month != Some(input.month) {
+        return Err(LunarConversionError::MonthIncorrect);
+    }
+    let days = lunar_lite::lunar_month_days(year, input.month, input.is_leap_month)
+        .map_err(|_| LunarConversionError::MonthIncorrect)?;
+    if input.day > days {
+        return Err(LunarConversionError::DayIncorrect);
+    }
+    let lunar = LunarDate {
+        year,
+        month: input.month,
+        day: input.day,
+        is_leap_month: input.is_leap_month,
+    };
+    let solar = lunar_lite::lunar_to_solar(lunar).map_err(|_| LunarConversionError::OutOfRange)?;
+    let date =
+        chrono::NaiveDate::from_ymd_opt(solar.year, u32::from(solar.month), u32::from(solar.day))
+            .ok_or(LunarConversionError::OutOfRange)?;
     Ok(SolarDateOutput {
-        local_date: solar.to_string(),
-        year: chrono::Datelike::year(&solar),
-        month: chrono::Datelike::month(&solar),
-        day: chrono::Datelike::day(&solar),
-        lunar_display: format!("{lunisolar:#}"),
+        local_date: date.to_string(),
+        year: solar.year,
+        month: u32::from(solar.month),
+        day: u32::from(solar.day),
+        lunar_display: format_lunar(&lunar),
     })
 }
 
@@ -129,6 +193,49 @@ mod tests {
             is_leap_month: false,
         });
         assert_eq!(result.err(), Some(LunarConversionError::OutOfRange));
+    }
+
+    #[test]
+    fn months_starting_on_a_late_evening_new_moon_begin_on_that_day() {
+        // New moons at 23:57 (2089-09-04) and 23:59 (2097-08-07) Beijing time; the Hong Kong
+        // Observatory tables start lunar month 8 of 2089 and month 7 of 2097 on these days.
+        let august_2089 = convert(2089, 8, 1, false);
+        assert_eq!(august_2089.local_date, "2089-09-04");
+        assert_eq!(
+            august_2089.lunar_display,
+            "二〇八九　己酉、鸡年　八月　初一"
+        );
+        assert_eq!(convert(2089, 7, 29, false).local_date, "2089-09-03");
+        assert_eq!(convert(2097, 7, 1, false).local_date, "2097-08-07");
+        assert_eq!(convert(2097, 6, 29, false).local_date, "2097-08-06");
+        assert_eq!(
+            solar_to_lunar_display(2097, 8, 7).as_deref(),
+            Some("二〇九七　丁巳、蛇年　七月　初一")
+        );
+    }
+
+    #[test]
+    fn display_keeps_the_canonical_format() {
+        let cases = [
+            ((1901, 2, 19), "一九〇一　辛丑、牛年　正月　初一"),
+            ((2024, 2, 10), "二〇二四　甲辰、龙年　正月　初一"),
+            ((2023, 3, 22), "二〇二三　癸卯、兔年　闰二月　初一"),
+            ((2024, 12, 1), "二〇二四　甲辰、龙年　冬月　初一"),
+            ((2025, 1, 28), "二〇二四　甲辰、龙年　腊月　廿九"),
+        ];
+        for ((year, month, day), expected) in cases {
+            assert_eq!(
+                solar_to_lunar_display(year, month, day).as_deref(),
+                Some(expected)
+            );
+        }
+    }
+
+    #[test]
+    fn display_is_absent_outside_the_supported_lunar_years() {
+        assert_eq!(solar_to_lunar_display(1901, 2, 18), None);
+        assert!(solar_to_lunar_display(2101, 1, 28).is_some());
+        assert_eq!(solar_to_lunar_display(2101, 1, 29), None);
     }
 
     #[test]

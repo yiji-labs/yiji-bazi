@@ -441,14 +441,7 @@ pub fn calculate_day_context(
             EarthlyBranch::from_index(branch_index),
         )
     });
-    let lunar_display = chinese_lunisolar_calendar::SolarDate::from_ymd(
-        local.year() as u16,
-        local.month() as u8,
-        local.day() as u8,
-    )
-    .ok()
-    .and_then(|solar| chinese_lunisolar_calendar::LunisolarDate::from_solar_date(solar).ok())
-    .map(|lunar| format!("{lunar:#}"));
+    let lunar_display = lunar::solar_to_lunar_display(local.year(), local.month(), local.day());
     let mut warnings = Vec::new();
     if !input.hour_known {
         warnings.push(BoundaryWarning {
